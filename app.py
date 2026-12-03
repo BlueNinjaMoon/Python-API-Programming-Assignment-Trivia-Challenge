@@ -1,10 +1,12 @@
 import html
 import requests
+import random
 
 def get_questions():
     """
     Retrieves trivia questions from the API.
     """
+    print("Retriving trivia questions...")
     url = "https://opentdb.com/api.php?amount=5"
     try:
         response = requests.get(
@@ -12,21 +14,31 @@ def get_questions():
         )
         response.raise_for_status()
         data = response.json()
+        results = data["results"]
+        print("5 questions successfully retrived!")
     except requests.exceptions.RequestException as error:
         print(f"Request failed: {error}")
-    return data["results"]
+    return results
 
-def prepare_answers():
+def prepare_answers(data):
     """
     Combines, decodes, and randomizes answers. 
     """
-    pass
+    correct = html.unescape(data["correct_answer"])
+    answers = [correct]
+    for answer in data["incorrect_answers"]:
+        answers.append(html.unescape(answer))
 
-def display_questions():
+    random.shuffle(answers)
+
+    return answers, correct
+
+def display_questions(data):
     """
     Displays the question and possible answers.
     """
-    pass
+    for question in data:
+        ask_question(question)
 
 def get_user_answer():
     """
@@ -34,24 +46,34 @@ def get_user_answer():
     """
     pass
 
-def ask_question():
+def ask_question(data):
     """
     Manages an individual trivia question. 
     """
-    pass
+    both = prepare_answers(data)
+    answers = both[0]
+    correct = both[1]
+    print(data["category"])
+    print(data["difficulty"])
+    print(html.unescape(data["question"]))
+
 
 def display_results():
     """
     Calculates and displays final results. 
     """
-    pass
 
 def main():
     """
     Controls overall execution. 
     """
+    print("========================================")
+    print("           TRIVIA CHALLENGE")
+    print("========================================")
     data = get_questions()
+    display_questions(data)
     
+
 
 if __name__ == "__main__":
     main()
