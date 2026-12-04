@@ -53,8 +53,8 @@ def ask_question(data):
     both = prepare_answers(data)
     answers = both[0]
     correct = both[1]
-    print(data["category"])
-    print(data["difficulty"])
+    print(f"Category | {html.unescape(data["category"])}")
+    print(f"Difficulty | {data["difficulty"]}")
     print(html.unescape(data["question"]))
 
 
